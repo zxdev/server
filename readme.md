@@ -1,8 +1,39 @@
-# Server
+<!-- markframe:start -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/hero.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/hero-light.svg"/><img src="./brand/readme/hero.svg" width="100%" alt="server -- Auto-TLS Go server with graceful shutdown."/></picture>
+</p>
+
+<p align="center">
+  <a href="#configuration"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-configuration.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-configuration-light.svg"/><img src="./brand/readme/nav-configuration.svg" alt="Configuration"/></picture></a>&nbsp;
+  <a href="#authentication"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-authentication.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-authentication-light.svg"/><img src="./brand/readme/nav-authentication.svg" alt="Authentication"/></picture></a>&nbsp;
+  <a href="server.go"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-source-server-go.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-source-server-go-light.svg"/><img src="./brand/readme/nav-source-server-go.svg" alt="Source (server.go)"/></picture></a>&nbsp;
+  <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-license.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-license-light.svg"/><img src="./brand/readme/nav-license.svg" alt="License"/></picture></a>
+</p>
+
+<p align="center">
+  <a href="#configuration"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/card-zero-config-local-fqdn-modes.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/card-zero-config-local-fqdn-modes-light.svg"/><img src="./brand/readme/card-zero-config-local-fqdn-modes.svg" width="48.8%" alt="Zero-Config Local &amp; FQDN Modes"/></picture></a>&nbsp;
+  <a href="#authentication"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/card-user-credentials-or-rolling-tokens.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/card-user-credentials-or-rolling-tokens-light.svg"/><img src="./brand/readme/card-user-credentials-or-rolling-tokens.svg" width="48.8%" alt="User Credentials or Rolling Tokens"/></picture></a>
+</p>
+
+---
+<!-- markframe:end -->
 
 This starts a http or an http/https server using Let's Encrypt certificates which auto renew via acme controller. 
 
 Uses graceful shutdown when it's time to die, meaning in-flight connections finish and are not dropped in the middle of the request while new requests are rejected during the shutdown process. 
+
+<!-- markframe:block:server-layers:start -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/diagram-server-layers.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/diagram-server-layers-light.svg"/><img src="./brand/readme/diagram-server-layers.svg" width="100%" alt="ZXDEV/SERVER RUNTIME STACK -- TLS &amp; INGRESS / AUTH &amp; ROUTER / LIFECYCLE"/></picture>
+</p>
+<!-- markframe:block:server-layers:end -->
+
+<!-- markframe:block:sec-config:start -->
+<a id="configuration"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-config.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-config-light.svg"/><img src="./brand/readme/section-sec-config.svg" width="100%" alt="01 -- Configuration"/></picture>
+</p>
+<!-- markframe:block:sec-config:end -->
 
 ```golang
 
@@ -21,7 +52,12 @@ The default configuration is ```http``` on ```localhost:1455```, however when a 
 * server.Mirror = true responsed on port 80 or 443.
 * server.Mirror = false returns 400 response codes for http requests requiring port 443 connections
 
-# Authentication
+<!-- markframe:block:sec-auth:start -->
+<a id="authentication"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-auth.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-auth-light.svg"/><img src="./brand/readme/section-sec-auth.svg" width="100%" alt="02 -- Authentication"/></picture>
+</p>
+<!-- markframe:block:sec-auth:end -->
 
 *	```authkey``` is a simple user:pass based system and middleware with supporting management endpoints
 *	```passkey``` is an interval based rolling token generation system with middleware for machine-to-machine communication based on the shared secret concept of RFC 4226 standards
@@ -123,3 +159,11 @@ Generate/Save/Load a shared secret from a file for testing purposes
 	Content-Length: 0
 
 ```
+
+---
+
+<div align="center">
+
+<sub>Visual modules rendered with [markframe](https://github.com/grassclaw/markframe)</sub>
+
+</div>
