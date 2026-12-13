@@ -1,0 +1,108 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grassclaw/markframe/main/spec.schema.json",
+  "extends": "../theme.json",
+  "attribution": false,
+  "divider": true,
+  "hero": {
+    "wordmark": "server",
+    "eyebrow": "ZXDEV  ·  HTTP/HTTPS + ACME + AUTH",
+    "headline": [
+      "Auto-TLS Go server",
+      "with graceful shutdown."
+    ],
+    "headline_second_accent": "cyan",
+    "subtitle": "Serve local HTTP or Let's Encrypt auto-renewing HTTPS with mirror policy, graceful in-flight draining, and authkey or passkey middleware.",
+    "chips": [
+      { "label": "Go 1.18+", "accent": "cyan" },
+      { "label": "Let's Encrypt ACME", "accent": "teal" },
+      { "label": "authkey + passkey", "accent": "blue" },
+      { "label": "MIT", "accent": "violet" }
+    ],
+    "schematic": {
+      "title": "TLS + AUTH",
+      "left": { "title": "HOST", "sub": "local/FQDN" },
+      "center": { "title": "ACME + AUTH", "sub1": "auto-renew", "sub2": "chi router" },
+      "right": { "title": "DRAIN", "sub": "graceful" },
+      "status": "localhost:1455 or FQDN :80/:443",
+      "status_accent": "teal"
+    }
+  },
+  "nav": [
+    { "label": "Configuration", "url": "#configuration", "accent": "cyan" },
+    { "label": "Authentication", "url": "#authentication", "accent": "blue" },
+    { "label": "Source (server.go)", "url": "server.go", "accent": "teal" },
+    { "label": "License", "url": "LICENSE", "accent": "violet" }
+  ],
+  "cards": [
+    {
+      "eyebrow": "ACME AUTO-TLS  ·  GRACEFUL",
+      "title": "Zero-Config Local & FQDN Modes",
+      "accent": "cyan",
+      "url": "#configuration",
+      "lines": "Defaults to HTTP on localhost:1455; enables Let's Encrypt HTTPS for FQDNs and drains active requests on exit.",
+      "footer": "SERVER.CONFIGURE()  ·  MIRROR POLICY"
+    },
+    {
+      "eyebrow": "MIDDLEWARE  ·  AUTHKEY + PASSKEY",
+      "title": "User Credentials or Rolling Tokens",
+      "accent": "teal",
+      "url": "#authentication",
+      "lines": "Ships authkey user:pass middleware with management endpoints plus RFC 4226 rolling passkey tokens and pkgen CLI.",
+      "footer": "ROUTES.GO  ·  SERVER.GO"
+    }
+  ],
+  "blocks": {
+    "server-layers": {
+      "type": "diagram",
+      "variant": "layers",
+      "title": "ZXDEV/SERVER RUNTIME STACK",
+      "meta": "ZXDEV/ENV + CHI ROUTER + ACME",
+      "caption": "FIG 1 — INCOMING HTTP/HTTPS TRAFFIC THROUGH ACME TLS, AUTH MIDDLEWARE, AND GRACEFUL LIFECYCLE",
+      "layers": [
+        {
+          "label": "TLS & INGRESS",
+          "sub": "HTTP / HTTPS",
+          "accent": "cyan",
+          "items": ["localhost:1455 HTTP", "ACME Auto-Renew :443", "Mirror :80 Policy"],
+          "tag": "EDGE"
+        },
+        {
+          "label": "AUTH & ROUTER",
+          "sub": "Middleware",
+          "accent": "blue",
+          "items": ["authkey user:pass", "passkey RFC 4226", "Public / Heartbeat"],
+          "tag": "AUTH"
+        },
+        {
+          "label": "LIFECYCLE",
+          "sub": "zxdev/env",
+          "accent": "teal",
+          "items": ["Struct-Tag Config", "In-Flight Drain", "Reject New on Exit"],
+          "tag": "GRACEFUL"
+        }
+      ]
+    },
+    "sec-config": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "configuration",
+      "index": "01",
+      "eyebrow": "SERVER STRUCT & MIRROR POLICY",
+      "title": "Configuration",
+      "meta": "LOCALHOST:1455 OR FQDN HTTPS",
+      "accent": "cyan"
+    },
+    "sec-auth": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "authentication",
+      "index": "02",
+      "eyebrow": "AUTHKEY & ROLLING PASSKEY",
+      "title": "Authentication",
+      "meta": "MIDDLEWARE + CLIENT + PKGEN",
+      "accent": "blue"
+    }
+  }
+}
